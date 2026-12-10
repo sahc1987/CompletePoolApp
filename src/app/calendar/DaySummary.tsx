@@ -149,7 +149,7 @@ export default function DaySummary({
                 {multiDay && (
                   <div className="flex items-baseline justify-between gap-3 bg-surface/60 px-5 py-2">
                     <span
-                      className={`text-[11px] font-bold uppercase tracking-wider ${
+                      className={`text-xs font-bold uppercase tracking-wider ${
                         today ? "text-navy-700" : "text-faint"
                       }`}
                     >
@@ -161,7 +161,7 @@ export default function DaySummary({
                         })}
                       {today && " · today"}
                     </span>
-                    <span className="text-[11px] tabular-nums text-faint">
+                    <span className="text-xs tabular-nums text-faint">
                       {dayTasks.length} {dayTasks.length === 1 ? "job" : "jobs"} ·{" "}
                       {hoursLabel(dayMin)}
                     </span>

@@ -6,6 +6,16 @@
   /* Soft layered shadows used on cards and popovers. */
   --shadow-card: 0 1px 2px rgba(11, 42, 99, 0.04), 0 4px 16px rgba(11, 42, 99, 0.06);
   --shadow-lift: 0 2px 6px rgba(11, 42, 99, 0.08), 0 12px 32px rgba(11, 42, 99, 0.12);
+
+  /* Calendar job fills, read by CalendarView. Each carries white text at AA;
+     cancelled is a pale fill with slate text instead. */
+  --status-scheduled: theme("colors.navy.700");
+  --status-in-progress: theme("colors.aqua");
+  --status-submitted: theme("colors.pending");
+  --status-approved: theme("colors.good");
+  --status-flagged: theme("colors.danger");
+  --status-cancelled: theme("colors.line");
+  --status-cancelled-text: theme("colors.pending");
 }
 
 body {
@@ -16,35 +26,46 @@ body {
   -moz-osx-font-smoothing: grayscale;
   /* Inter's contextual alternates + real ligatures. */
   font-feature-settings: "liga" 1, "calt" 1;
-  /* Blue-to-teal gradient wash echoing the reference hero: a cool teal glow
-     top-right, a soft blue bottom-left, over the near-white app surface. */
+  background: theme("colors.surface");
+}
+
+/* Blue-to-teal gradient wash echoing the reference hero: a cool teal glow
+   top-right, a soft blue bottom-left, over the near-white app surface.
+   Painted on a fixed layer rather than with `background-attachment: fixed`,
+   which makes mobile browsers repaint the whole page on every scroll frame. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     radial-gradient(1200px 600px at 100% -10%, #d8f3f6 0%, transparent 55%),
-    radial-gradient(1000px 500px at -10% 110%, #eaf3ff 0%, transparent 50%),
-    #f4f7fc;
-  background-attachment: fixed;
+    radial-gradient(1000px 500px at -10% 110%, theme("colors.chrome.100") 0%, transparent 50%);
 }
 
 /* Visible keyboard focus in the brand teal, not the browser default. */
 :focus-visible {
-  outline: 2px solid #0e7490;
+  outline: 2px solid theme("colors.teal.700");
   outline-offset: 2px;
 }
 
 ::selection {
-  background: #0e7490;
+  background: theme("colors.teal.700");
   color: #fff;
 }
 
-/* Smooth in-page anchor scrolling. */
-html {
-  scroll-behavior: smooth;
+/* Smooth in-page anchor scrolling, unless the user has asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Brand-teal accent for checkboxes/radios instead of the default gray. */
 input[type="checkbox"],
 input[type="radio"] {
-  accent-color: #0e7490;
+  accent-color: theme("colors.teal.700");
 }
 
 /* ---------------------------------------------------------------------
@@ -64,17 +85,17 @@ input[type="radio"] {
   --fc-today-bg-color: rgba(233, 241, 255, 0.6);
   /* Closed hours: a faint cool grey, readable as "unavailable" not "broken". */
   --fc-non-business-color: rgba(219, 227, 238, 0.4);
-  --fc-now-indicator-color: #0e7490;
+  --fc-now-indicator-color: theme("colors.teal.700");
   --fc-event-border-color: transparent;
 
   /* Toolbar buttons become quiet white pills like the rest of the app. */
-  --fc-button-text-color: #1a2333;
+  --fc-button-text-color: theme("colors.ink");
   --fc-button-bg-color: #ffffff;
-  --fc-button-border-color: #dbe3ee;
-  --fc-button-hover-bg-color: #e9f1ff;
-  --fc-button-hover-border-color: #8fb2f5;
-  --fc-button-active-bg-color: #1a56db;
-  --fc-button-active-border-color: #1a56db;
+  --fc-button-border-color: theme("colors.line");
+  --fc-button-hover-bg-color: theme("colors.chrome.100");
+  --fc-button-hover-border-color: theme("colors.chrome.400");
+  --fc-button-active-bg-color: theme("colors.navy.700");
+  --fc-button-active-border-color: theme("colors.navy.700");
 }
 
 .calendar-shell .fc {
@@ -90,7 +111,7 @@ input[type="radio"] {
   font-size: 1.0625rem;
   font-weight: 700;
   letter-spacing: -0.012em;
-  color: #1a2333;
+  color: theme("colors.ink");
 }
 .calendar-shell .fc .fc-button {
   border-radius: 9999px;
@@ -123,15 +144,15 @@ input[type="radio"] {
 .calendar-shell .fc .fc-col-header-cell-cushion {
   display: inline-block;
   padding: 0.45rem 0.3rem;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #63708c;
+  color: theme("colors.faint");
   text-decoration: none;
 }
 .calendar-shell .fc .fc-day-today .fc-col-header-cell-cushion {
-  color: #1a56db;
+  color: theme("colors.navy.700");
 }
 
 /* Time axis ----------------------------------------------------------- */
@@ -139,17 +160,17 @@ input[type="radio"] {
   height: 2.35rem; /* default rows are cramped for two-line events */
 }
 .calendar-shell .fc .fc-timegrid-slot-label-cushion {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: #63708c;
+  color: theme("colors.faint");
   font-variant-numeric: tabular-nums;
 }
 .calendar-shell .fc .fc-timegrid-axis-cushion {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #63708c;
+  color: theme("colors.faint");
 }
 /* Half-hour rules recede so the hour lines carry the structure. */
 .calendar-shell .fc .fc-timegrid-slot-minor {

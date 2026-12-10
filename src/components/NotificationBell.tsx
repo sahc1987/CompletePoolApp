@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Icon } from "./icons";
 import { useToast } from "./Toast";
@@ -76,6 +76,8 @@ export default function NotificationBell() {
   const [unread, setUnread] = useState(0);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
 
   // Ids already shown to the user, so a pushed update only announces what is
   // genuinely new. Seeded by the first payload — arriving mid-shift with ten
@@ -197,13 +199,25 @@ export default function NotificationBell() {
     };
   }, [load, apply]);
 
-  // Close the dropdown on outside click.
+  // Close the dropdown on outside click, and on Escape — which also hands
+  // focus back to the bell so a keyboard user isn't left on a removed node.
   useEffect(() => {
     function onClick(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     }
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      setOpen((wasOpen) => {
+        if (wasOpen) buttonRef.current?.focus();
+        return false;
+      });
+    }
     document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   async function markAllRead() {
@@ -227,29 +241,40 @@ export default function NotificationBell() {
   return (
     <div className="relative" ref={ref}>
       <button
+        ref={buttonRef}
         onClick={() => {
           setOpen((o) => !o);
           if (!open && unread > 0) markAllRead();
         }}
-        className="relative grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition hover:bg-chrome-100 hover:text-ink"
+        className="relative grid h-11 w-11 place-items-center rounded-full border border-line text-muted transition hover:bg-chrome-100 hover:text-ink sm:h-9 sm:w-9"
         title="Notifications"
         aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`}
+        aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
       >
         <Icon name="bell" size={17} />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-danger px-1 text-[10px] font-bold text-white">
+          <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-xs font-bold leading-none text-white">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-80 overflow-hidden rounded-2xl border border-line bg-white shadow-lift">
-          <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
+        // On phones the bell sits well in from the right edge, so a 20rem panel
+        // anchored to it ran off the left side of the screen; pin it to the
+        // viewport there instead.
+        <div
+          id={panelId}
+          role="region"
+          aria-label="Notifications"
+          className="fixed inset-x-4 top-16 z-50 overflow-hidden rounded-2xl border border-line bg-white shadow-lift sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80"
+        >
+          <div className="flex items-center justify-between border-b border-line py-1.5 pl-4 pr-2">
             <span className="text-sm font-semibold text-ink">Notifications</span>
             <button
               onClick={markAllRead}
-              className="text-xs font-medium text-navy-700 hover:underline"
+              className="rounded-full px-3 py-2 text-xs font-medium text-navy-700 transition hover:bg-chrome-100 hover:underline"
             >
               Mark all read
             </button>
@@ -259,7 +284,7 @@ export default function NotificationBell() {
           {summary && (
             <div className="border-b border-line bg-surface/60 px-4 py-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-faint">
+                <span className="text-xs font-semibold uppercase tracking-wider text-faint">
                   {summary.scope === "team" ? "Team today" : "Your day"}
                 </span>
                 <span className="text-xs text-muted">
@@ -294,7 +319,7 @@ export default function NotificationBell() {
                   }}
                   className="mt-2.5 flex w-full items-start gap-2.5 rounded-xl border border-line bg-white px-3 py-2 text-left transition hover:border-navy-500/40"
                 >
-                  <span className="mt-0.5 shrink-0 rounded-md bg-chrome-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-navy-800">
+                  <span className="mt-0.5 shrink-0 rounded-md bg-chrome-100 px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide text-navy-800">
                     Next
                   </span>
                   <span className="min-w-0">

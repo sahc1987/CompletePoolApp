@@ -107,11 +107,11 @@ export default function DayMapCanvas({
               <div style={{ fontWeight: 700, fontSize: 14 }}>
                 {s.order}. {s.clientName}
               </div>
-              <div style={{ color: "#5b6784" }}>
+              <div className="text-muted">
                 {s.timeLabel} · {s.serviceName} · {s.durationMin} min
               </div>
               <div style={{ marginTop: 4 }}>{s.address}</div>
-              <div style={{ color: "#5b6784", marginTop: 2 }}>{s.workerName}</div>
+              <div className="mt-0.5 text-muted">{s.workerName}</div>
               <div style={{ display: "flex", gap: 12, marginTop: 8 }}>
                 <a href={directionsTo(s)} target="_blank" rel="noopener noreferrer">
                   Navigate

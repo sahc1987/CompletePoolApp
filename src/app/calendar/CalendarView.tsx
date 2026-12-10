@@ -67,14 +67,21 @@ function hourLabel(hhmm: string): string {
 }
 
 // Kept in step with StatusBadge: aqua = in progress, slate = submitted.
-// Amber stays reserved for genuine problems.
+// Amber stays reserved for genuine problems. The values are CSS variables set
+// from the Tailwind tokens in globals.css, so the palette lives in one place.
+// Every fill carries white text at 4.5:1 or better, except cancelled, which is
+// a pale fill with dark text so it recedes without dropping below AA (white
+// on the old #9ca3af grey was 2.5:1).
 const STATUS_COLOR: Record<TaskStatus, string> = {
-  SCHEDULED: "#1a56db",
-  IN_PROGRESS: "#0e7490",
-  SUBMITTED: "#475569",
-  APPROVED: "#166534",
-  FLAGGED: "#b91c1c",
-  CANCELLED: "#9ca3af",
+  SCHEDULED: "var(--status-scheduled)",
+  IN_PROGRESS: "var(--status-in-progress)",
+  SUBMITTED: "var(--status-submitted)",
+  APPROVED: "var(--status-approved)",
+  FLAGGED: "var(--status-flagged)",
+  CANCELLED: "var(--status-cancelled)",
+};
+const STATUS_TEXT: Partial<Record<TaskStatus, string>> = {
+  CANCELLED: "var(--status-cancelled-text)",
 };
 
 export default function CalendarView({
@@ -138,6 +145,7 @@ export default function CalendarView({
     end: t.end,
     backgroundColor: STATUS_COLOR[t.status],
     borderColor: STATUS_COLOR[t.status],
+    textColor: STATUS_TEXT[t.status] ?? "#ffffff",
     extendedProps: {
       address: t.address,
       price: t.price,
@@ -314,10 +322,12 @@ export default function CalendarView({
             return (
               // Deliberate hierarchy: time and client read first, the address is
               // secondary, and service/worker/price sit quietest at the bottom.
+              // The steps come from weight and position, not opacity: faded
+              // text on the coloured fills fell below AA contrast.
               <div className="flex h-full min-w-0 flex-col gap-[1px] overflow-hidden px-1.5 py-1 leading-[1.2]">
                 <div className="flex min-w-0 items-baseline gap-1.5">
                   {start && (
-                    <span className="shrink-0 text-[10px] font-bold tabular-nums opacity-80">
+                    <span className="shrink-0 text-xs font-bold tabular-nums">
                       {start.toLocaleTimeString("en-US", {
                         timeZone: timezone,
                         hour: "numeric",
@@ -325,17 +335,21 @@ export default function CalendarView({
                       })}
                     </span>
                   )}
-                  <span className="truncate text-[11.5px] font-semibold tracking-[-0.01em]">
+                  <span
+                    className={`truncate text-xs font-semibold tracking-[-0.01em] ${
+                      arg.event.extendedProps.status === "CANCELLED" ? "line-through" : ""
+                    }`}
+                  >
                     {arg.event.title}
                   </span>
                 </div>
 
                 {showAddress && (
-                  <span className="truncate text-[10.5px] opacity-85">{address}</span>
+                  <span className="truncate text-xs">{address}</span>
                 )}
 
                 {showMeta && (
-                  <span className="mt-auto truncate text-[10px] font-medium opacity-75">
+                  <span className="mt-auto truncate text-xs">
                     {serviceName}
                     {role !== "WORKER" && ` · ${workerName}`}
                     {role !== "WORKER" && price !== null && ` · $${price}`}

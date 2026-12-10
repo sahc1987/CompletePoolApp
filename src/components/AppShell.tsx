@@ -52,7 +52,16 @@ export default function AppShell({
     <div className="min-h-screen">
       {/* Renews the session cookie while this tab is in use — see the component. */}
       <SessionKeepAlive />
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-white/85 backdrop-blur">
+      {/* First stop for keyboard users: jumps past up to nine nav links. */}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold focus:text-navy-900 focus:shadow-lift"
+      >
+        Skip to content
+      </a>
+      {/* Near-opaque instead of backdrop-blur: the blur re-renders the whole
+          strip on every scroll frame, which low-end phones feel. */}
+      <header className="sticky top-0 z-40 border-b border-line/70 bg-white/95">
         {/* Top row: logo + identity */}
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5">
           <Link href="/calendar" className="shrink-0">
@@ -66,7 +75,7 @@ export default function AppShell({
 
         {/* Nav strip: cinematic blue→teal band echoing the reference hero,
             with icon pills. A hairline teal glow separates it from the body. */}
-        <nav className="border-b border-teal-500/30 bg-gradient-to-r from-navy-900 via-[#0c3a63] to-[#0a5566]">
+        <nav className="border-b border-teal-500/30 bg-gradient-to-r from-navy-900 via-navy-800 to-teal-850">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-1 px-3 py-1.5">
             {links.map((link) => {
               const active =
@@ -91,7 +100,9 @@ export default function AppShell({
         </nav>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+      <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-8 focus:outline-none">
+        {children}
+      </main>
     </div>
   );
 }

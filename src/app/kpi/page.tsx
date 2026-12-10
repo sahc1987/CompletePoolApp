@@ -109,7 +109,7 @@ export default async function KpiPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-line/70 text-[11px] uppercase tracking-wider text-faint">
+                  <tr className="border-b border-line/70 text-xs uppercase tracking-wider text-faint">
                     <th className="py-2 pr-3 text-left font-semibold">Material</th>
                     <th className="px-3 py-2 text-right font-semibold">Used</th>
                     <th className="px-3 py-2 text-right font-semibold">Cost</th>

@@ -300,7 +300,7 @@ export default async function SettingsPage() {
                 detail={`${t.rate}%`}
                 badge={
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide ${
+                    className={`rounded-full px-2 py-0.5 text-xs font-bold uppercase tracking-wide ${
                       t.active ? "bg-good/10 text-good" : "bg-pending/10 text-pending"
                     }`}
                   >

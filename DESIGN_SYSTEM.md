@@ -13,6 +13,7 @@ Light theme only. Dark theme is deferred; when added, define it as a second toke
 | Token | Value | Use |
 |---|---|---|
 | `navy-900` / `navy-700` / `navy-500` | #0b2a63 / #1a56db / #3f74e3 | Deep accents, nav and links, hovers |
+| `navy-800` / `teal-850` | #0c3a63 / #0a5566 | Middle and end stops of the nav and login blue→teal band |
 | `chrome-400` / `chrome-100` | #8fb2f5 / #e9f1ff | Light blue tints, subtle panels |
 | `teal-700` | #0e7490 | Primary CTA (white text 5.36:1), focus ring |
 | `teal-800` / `teal-900` | #0a5f77 / #06414a | CTA hover, text on bright teal |
@@ -32,8 +33,10 @@ Light theme only. Dark theme is deferred; when added, define it as a second toke
 
 Shadows: `--shadow-card`, `--shadow-lift` in `globals.css`.
 
+Calendar job fills are the `--status-*` variables in `globals.css`, set from these tokens with `theme()`. Use tokens rather than raw hex values in components and CSS. White text on a coloured fill stays at full opacity; build hierarchy with weight, not transparency.
+
 ## Typography scale
-Inter via `next/font` (`--font-inter`), fallback `system-ui, sans-serif`. Use Tailwind's size scale: `text-xs` (12), `text-sm` (14), `text-base` (16, body), `text-lg` (18), `text-xl` (20), `text-2xl` (24), `text-3xl` (30) for page titles. Weights: 400 body, 500 labels, 600 headings. Body text never goes below 14px on mobile.
+Inter via `next/font` (`--font-inter`), fallback `system-ui, sans-serif`. Use Tailwind's size scale: `text-xs` (12), `text-sm` (14), `text-base` (16, body), `text-lg` (18), `text-xl` (20), `text-2xl` (24), `text-3xl` (30) for page titles. Weights: 400 body, 500 labels, 600 headings. Body text never goes below 14px on mobile, and no text goes below 12px (`text-xs`), including table headers, chips and calendar event lines.
 
 ## Spacing and radius scale
 Tailwind's 4px spacing scale (`1`=4px, `2`=8px, `3`=12px, `4`=16px, `6`=24px, `8`=32px). Radius: `rounded-lg` for inputs and cards, `rounded-full` for CTA pills and chips. Minimum touch target 44x44px.
@@ -45,7 +48,7 @@ Buttons (primary teal pill, secondary white pill with `line` border, destructive
 Mobile-first with Tailwind defaults: `sm` 640, `md` 768, `lg` 1024, `xl` 1280. The office views are designed for `md` and up; worker views must work at 360px width with no horizontal scroll.
 
 ## Accessibility target
-WCAG 2.2 AA. Text 4.5:1, UI component boundaries 3:1, visible `:focus-visible` outline (teal 2px), full keyboard operation, semantic HTML and labelled inputs. Never rely on color alone for status; pair it with text or an icon.
+WCAG 2.2 AA. Text 4.5:1, UI component boundaries 3:1, visible `:focus-visible` outline (teal 2px; inputs show a 2px teal edge from border plus `ring-1`), full keyboard operation with Escape closing any popover and returning focus to its trigger, a "Skip to content" link in the app shell, semantic HTML and labelled inputs. Never rely on color alone for status; pair it with text or an icon.
 
 ## Languages / i18n
 English only. Keep user-facing strings in plain components for now; if a second language is added, extract strings first. Dates and times render in the business timezone (see `src/lib/timezone.ts`).

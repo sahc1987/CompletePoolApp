@@ -19,7 +19,7 @@ export type MaterialOption = {
 // a 48px min height so it stays a comfortable thumb target on a phone.
 // `form-qty` drops the native spinner arrows (see globals.css).
 const qtyInputClass =
-  "form-qty h-12 w-[4.5rem] rounded-xl border border-field bg-white px-2.5 text-center text-ink outline-none transition placeholder:text-faint hover:border-teal-700 hover:bg-teal-300/10 focus:border-teal-700 focus:bg-teal-300/10 focus:ring-4 focus:ring-teal-700/12 sm:w-20";
+  "form-qty h-12 w-[4.5rem] rounded-xl border border-field bg-white px-2.5 text-center text-ink outline-none transition placeholder:text-faint hover:border-teal-700 hover:bg-teal-300/10 focus:border-teal-700 focus:bg-teal-300/10 focus:ring-1 focus:ring-teal-700 sm:w-20";
 
 /** Long catalogs get a filter box; short ones don't need the extra chrome. */
 const FILTER_THRESHOLD = 6;
@@ -74,7 +74,7 @@ export default function MaterialUsageFields({
           onChange={(e) => setFilter(e.target.value)}
           placeholder="Filter materials…"
           aria-label="Filter materials"
-          className="mb-2 h-11 w-full rounded-xl border border-field bg-white px-3.5 text-sm text-ink outline-none transition placeholder:text-faint focus:border-teal-700 focus:bg-teal-300/10 focus:ring-4 focus:ring-teal-700/12"
+          className="mb-2 h-11 w-full rounded-xl border border-field bg-white px-3.5 text-sm text-ink outline-none transition placeholder:text-faint focus:border-teal-700 focus:bg-teal-300/10 focus:ring-1 focus:ring-teal-700"
         />
       )}
 

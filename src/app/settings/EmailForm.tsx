@@ -37,11 +37,11 @@ export default function EmailForm({
     <form ref={form} action={formAction} className="space-y-4">
       <p className="text-sm">
         {connected ? (
-          <span className="rounded-full bg-good/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-good">
+          <span className="rounded-full bg-good/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-good">
             Connected
           </span>
         ) : (
-          <span className="rounded-full bg-pending/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-pending">
+          <span className="rounded-full bg-pending/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-pending">
             Not set up
           </span>
         )}

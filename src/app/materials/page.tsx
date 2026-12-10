@@ -126,7 +126,7 @@ export default async function MaterialsPage({
               <div key={r.id} className="rounded-xl border border-line bg-white p-4">
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   {r.urgent && (
-                    <span className="rounded-full bg-danger/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-danger">
+                    <span className="rounded-full bg-danger/10 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-danger">
                       Urgent
                     </span>
                   )}
@@ -207,7 +207,7 @@ export default async function MaterialsPage({
       {/* Read-first: the catalog is scanned far more often than it's edited,
           so editing and stock changes live behind a dialog. */}
       <div className="overflow-hidden rounded-2xl border border-line/80 bg-white shadow-card">
-        <div className="hidden border-b border-line/70 bg-surface/60 px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-faint sm:grid sm:grid-cols-[2fr_1.2fr_1fr_1fr_auto] sm:gap-4">
+        <div className="hidden border-b border-line/70 bg-surface/60 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-faint sm:grid sm:grid-cols-[2fr_1.2fr_1fr_1fr_auto] sm:gap-4">
           <span>Material</span>
           <span>On hand</span>
           <span className="text-right">Cost</span>
@@ -234,7 +234,7 @@ export default async function MaterialsPage({
                 <span className="flex items-center gap-2">
                   <span className="font-semibold text-ink">{m.name}</span>
                   {!m.active && (
-                    <span className="rounded-full bg-ink/10 px-2 py-0.5 text-[11px] font-semibold text-muted">
+                    <span className="rounded-full bg-ink/10 px-2 py-0.5 text-xs font-semibold text-muted">
                       Inactive
                     </span>
                   )}
@@ -343,13 +343,13 @@ export default async function MaterialsPage({
                 <Link
                   href={materialsHref({ ...baseParams, page: page - 1 })}
                   aria-label="Previous page"
-                  className="inline-flex h-8 items-center gap-1 rounded-full border border-line bg-white px-2 font-semibold text-ink shadow-sm transition hover:bg-chrome-100 sm:px-3"
+                  className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full sm:h-9 sm:min-w-0 border border-line bg-white px-2 font-semibold text-ink shadow-sm transition hover:bg-chrome-100 sm:px-3"
                 >
                   <Icon name="chevron" size={14} className="rotate-90" />
                   <span className="hidden sm:inline">Previous</span>
                 </Link>
               ) : (
-                <span className="inline-flex h-8 items-center gap-1 rounded-full border border-line/60 px-2 font-semibold text-faint sm:px-3">
+                <span className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full sm:h-9 sm:min-w-0 border border-line/60 px-2 font-semibold text-faint sm:px-3">
                   <Icon name="chevron" size={14} className="rotate-90" />
                   <span className="hidden sm:inline">Previous</span>
                 </span>
@@ -361,13 +361,13 @@ export default async function MaterialsPage({
                 <Link
                   href={materialsHref({ ...baseParams, page: page + 1 })}
                   aria-label="Next page"
-                  className="inline-flex h-8 items-center gap-1 rounded-full border border-line bg-white px-2 font-semibold text-ink shadow-sm transition hover:bg-chrome-100 sm:px-3"
+                  className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full sm:h-9 sm:min-w-0 border border-line bg-white px-2 font-semibold text-ink shadow-sm transition hover:bg-chrome-100 sm:px-3"
                 >
                   <span className="hidden sm:inline">Next</span>
                   <Icon name="chevron" size={14} className="-rotate-90" />
                 </Link>
               ) : (
-                <span className="inline-flex h-8 items-center gap-1 rounded-full border border-line/60 px-2 font-semibold text-faint sm:px-3">
+                <span className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full sm:h-9 sm:min-w-0 border border-line/60 px-2 font-semibold text-faint sm:px-3">
                   <span className="hidden sm:inline">Next</span>
                   <Icon name="chevron" size={14} className="-rotate-90" />
                 </span>

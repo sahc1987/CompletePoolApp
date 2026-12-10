@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 import type { Role } from "@prisma/client";
@@ -14,6 +14,8 @@ function initials(name: string) {
 export default function UserMenu({ name, role }: { name: string; role: Role }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
   const roleLabel = role[0] + role.slice(1).toLowerCase();
 
   useEffect(() => {
@@ -21,7 +23,11 @@ export default function UserMenu({ name, role }: { name: string; role: Role }) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      setOpen((wasOpen) => {
+        if (wasOpen) buttonRef.current?.focus();
+        return false;
+      });
     }
     document.addEventListener("mousedown", onClick);
     document.addEventListener("keydown", onKey);
@@ -33,18 +39,22 @@ export default function UserMenu({ name, role }: { name: string; role: Role }) {
 
   return (
     <div className="relative" ref={ref}>
+      {/* A disclosure, not an ARIA menu: role="menu" promises arrow-key
+          navigation, and two links are easier to reach with Tab. */}
       <button
+        ref={buttonRef}
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 rounded-full border border-line py-1 pl-1 pr-2.5 transition hover:bg-chrome-100"
-        aria-haspopup="menu"
+        className="flex items-center gap-2 rounded-full border border-line py-1.5 pl-1.5 pr-2.5 transition hover:bg-chrome-100 sm:py-1 sm:pl-1"
+        aria-label={`Account menu for ${name}`}
         aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
       >
         <span className="grid h-8 w-8 place-items-center rounded-full bg-navy-700 text-xs font-bold text-white">
           {initials(name)}
         </span>
         <span className="hidden text-left sm:block">
           <span className="block text-xs font-semibold leading-tight text-ink">{name}</span>
-          <span className="block text-[11px] leading-tight text-faint">{roleLabel}</span>
+          <span className="block text-xs leading-tight text-faint">{roleLabel}</span>
         </span>
         <span className={`text-faint transition ${open ? "rotate-180" : ""}`}>
           <Icon name="chevron" size={16} />
@@ -53,7 +63,7 @@ export default function UserMenu({ name, role }: { name: string; role: Role }) {
 
       {open && (
         <div
-          role="menu"
+          id={panelId}
           className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-2xl border border-line bg-white shadow-lift"
         >
           <div className="border-b border-line px-4 py-3">
@@ -63,7 +73,6 @@ export default function UserMenu({ name, role }: { name: string; role: Role }) {
           <div className="p-1.5">
             <Link
               href="/account"
-              role="menuitem"
               onClick={() => setOpen(false)}
               className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-ink transition hover:bg-chrome-100"
             >
@@ -71,7 +80,6 @@ export default function UserMenu({ name, role }: { name: string; role: Role }) {
               My account
             </Link>
             <button
-              role="menuitem"
               onClick={() => signOut({ callbackUrl: "/login" })}
               className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-danger transition hover:bg-danger/10"
             >

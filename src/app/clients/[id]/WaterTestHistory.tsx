@@ -41,7 +41,7 @@ export default function WaterTestHistory({
     <div className="overflow-x-auto">
       <table className="w-full min-w-[28rem] border-collapse text-sm">
         <thead>
-          <tr className="border-b border-line/70 text-left text-[11px] uppercase tracking-wider text-faint">
+          <tr className="border-b border-line/70 text-left text-xs uppercase tracking-wider text-faint">
             <th className="py-2 pr-3 font-semibold">Date</th>
             {READING_KEYS.map((k) => (
               <th key={k} className="px-3 py-2 text-right font-semibold">

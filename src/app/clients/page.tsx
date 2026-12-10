@@ -130,7 +130,7 @@ export default async function ClientsPage({
         <div className="overflow-x-auto rounded-2xl border border-line/80 bg-white shadow-card">
           <table className="w-full border-collapse text-sm">
             <thead>
-              <tr className="border-b border-line/70 bg-surface/60 text-[11px] uppercase tracking-wider text-faint">
+              <tr className="border-b border-line/70 bg-surface/60 text-xs uppercase tracking-wider text-faint">
                 <th className="px-4 py-3 text-left font-semibold sm:px-5">Name</th>
                 <th className="px-4 py-3 text-left font-semibold sm:px-5">Phone</th>
                 <th className="hidden px-5 py-3 text-right font-semibold sm:table-cell">Pools</th>
@@ -191,13 +191,13 @@ export default async function ClientsPage({
                 <Link
                   href={clientsHref({ ...baseParams, page: page - 1 })}
                   aria-label="Previous page"
-                  className="inline-flex h-8 items-center gap-1 rounded-full border border-line bg-white px-2 font-semibold text-ink shadow-sm transition hover:bg-chrome-100 sm:px-3"
+                  className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full sm:h-9 sm:min-w-0 border border-line bg-white px-2 font-semibold text-ink shadow-sm transition hover:bg-chrome-100 sm:px-3"
                 >
                   <Icon name="chevron" size={14} className="rotate-90" />
                   <span className="hidden sm:inline">Previous</span>
                 </Link>
               ) : (
-                <span className="inline-flex h-8 items-center gap-1 rounded-full border border-line/60 px-2 font-semibold text-faint sm:px-3">
+                <span className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full sm:h-9 sm:min-w-0 border border-line/60 px-2 font-semibold text-faint sm:px-3">
                   <Icon name="chevron" size={14} className="rotate-90" />
                   <span className="hidden sm:inline">Previous</span>
                 </span>
@@ -209,13 +209,13 @@ export default async function ClientsPage({
                 <Link
                   href={clientsHref({ ...baseParams, page: page + 1 })}
                   aria-label="Next page"
-                  className="inline-flex h-8 items-center gap-1 rounded-full border border-line bg-white px-2 font-semibold text-ink shadow-sm transition hover:bg-chrome-100 sm:px-3"
+                  className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full sm:h-9 sm:min-w-0 border border-line bg-white px-2 font-semibold text-ink shadow-sm transition hover:bg-chrome-100 sm:px-3"
                 >
                   <span className="hidden sm:inline">Next</span>
                   <Icon name="chevron" size={14} className="-rotate-90" />
                 </Link>
               ) : (
-                <span className="inline-flex h-8 items-center gap-1 rounded-full border border-line/60 px-2 font-semibold text-faint sm:px-3">
+                <span className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full sm:h-9 sm:min-w-0 border border-line/60 px-2 font-semibold text-faint sm:px-3">
                   <span className="hidden sm:inline">Next</span>
                   <Icon name="chevron" size={14} className="-rotate-90" />
                 </span>

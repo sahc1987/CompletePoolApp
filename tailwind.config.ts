@@ -12,6 +12,7 @@ const config: Config = {
       colors: {
         navy: {
           900: "#0b2a63", // deep royal — text on gold, active pill text, dark accents
+          800: "#0c3a63", // mid stop of the nav/hero blue→teal band
           700: "#1a56db", // primary royal blue — nav strip, links, focus
           500: "#3f74e3", // lighter royal — hovers
         },
@@ -27,6 +28,7 @@ const config: Config = {
         //   only — they fail as text on white, so never use them for copy.
         teal: {
           900: "#06414a", // text on a bright-teal chip
+          850: "#0a5566", // end stop of the nav/hero blue→teal band
           800: "#0a5f77", // CTA hover
           700: "#0e7490", // primary CTA base — white text passes AA (5.36:1)
           500: "#14b8c9", // bright accent on dark (nav glow, active marks)

@@ -7,7 +7,7 @@
 // `border-field` (3.39:1) instead of a near-invisible hairline: a field's
 // edge has to be findable outdoors, not just implied.
 export const inputClass =
-  "w-full rounded-2xl border border-field bg-white px-4 py-3.5 text-ink outline-none transition placeholder:text-faint hover:border-teal-700 hover:bg-teal-300/10 focus:border-teal-700 focus:bg-teal-300/10 focus:ring-4 focus:ring-teal-700/12 disabled:cursor-not-allowed disabled:bg-surface disabled:text-faint";
+  "w-full rounded-2xl border border-field bg-white px-4 py-3.5 text-ink outline-none transition placeholder:text-faint hover:border-teal-700 hover:bg-teal-300/10 focus:border-teal-700 focus:bg-teal-300/10 focus:ring-1 focus:ring-teal-700 disabled:cursor-not-allowed disabled:bg-surface disabled:text-faint";
 
 // Selects reuse the input look plus a custom chevron (see .form-select).
 export const selectClass = `${inputClass} form-select cursor-pointer`;

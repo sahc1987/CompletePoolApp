@@ -164,7 +164,7 @@ export default async function TeamMemberPage({
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="border-b border-line/70 text-[11px] uppercase tracking-wider text-faint">
+                <tr className="border-b border-line/70 text-xs uppercase tracking-wider text-faint">
                   <th className="py-2 text-left font-semibold">Week</th>
                   <th className="py-2 text-right font-semibold">Jobs</th>
                   <th className="py-2 text-right font-semibold">Hours</th>
@@ -225,7 +225,7 @@ export default async function TeamMemberPage({
                           <>
                             {usd(from)} → {usd(to)}/hr{" "}
                             <span
-                              className={`ml-1 rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                              className={`ml-1 rounded-full px-2 py-0.5 text-xs font-bold ${
                                 raise
                                   ? "bg-good/10 text-good"
                                   : "bg-pending/10 text-pending"

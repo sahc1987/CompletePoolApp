@@ -84,12 +84,12 @@ export default async function UsersPage() {
                 <div className="flex items-center gap-2">
                   <span className="truncate font-semibold text-ink">{u.name}</span>
                   {isSelf && (
-                    <span className="shrink-0 rounded-full bg-chrome-100 px-2 py-0.5 text-[11px] font-bold text-navy-700">
+                    <span className="shrink-0 rounded-full bg-chrome-100 px-2 py-0.5 text-xs font-bold text-navy-700">
                       You
                     </span>
                   )}
                   <span
-                    className={`ml-auto shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                    className={`ml-auto shrink-0 rounded-full px-2 py-0.5 text-xs font-bold uppercase tracking-wide ${
                       u.active ? "bg-good/10 text-good" : "bg-pending/10 text-pending"
                     }`}
                   >
@@ -151,7 +151,7 @@ export default async function UsersPage() {
       <div className="hidden overflow-x-auto rounded-2xl border border-line/80 bg-white shadow-card sm:block">
         <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="border-b border-line/70 bg-surface/60 text-[11px] uppercase tracking-wider text-faint">
+            <tr className="border-b border-line/70 bg-surface/60 text-xs uppercase tracking-wider text-faint">
               <th className="px-5 py-3 text-left font-semibold">Person</th>
               <th className="px-5 py-3 text-left font-semibold">Privileges</th>
               <th className="px-5 py-3 text-left font-semibold">Status</th>
@@ -182,7 +182,7 @@ export default async function UsersPage() {
                         <div className="flex items-center gap-2">
                           <span className="font-semibold text-ink">{u.name}</span>
                           {isSelf && (
-                            <span className="rounded-full bg-chrome-100 px-2 py-0.5 text-[11px] font-bold text-navy-700">
+                            <span className="rounded-full bg-chrome-100 px-2 py-0.5 text-xs font-bold text-navy-700">
                               You
                             </span>
                           )}
@@ -199,7 +199,7 @@ export default async function UsersPage() {
 
                   <td className="hidden px-5 py-4 sm:table-cell">
                     <span
-                      className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide ${
+                      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide ${
                         u.active ? "bg-good/10 text-good" : "bg-pending/10 text-pending"
                       }`}
                     >

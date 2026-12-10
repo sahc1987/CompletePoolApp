@@ -503,7 +503,7 @@ export default async function BillingPage({
             key={s.label}
             className="px-3 py-4 text-center sm:rounded-2xl sm:border sm:border-line/80 sm:bg-white sm:p-6 sm:text-left sm:shadow-card"
           >
-            <div className="text-[11px] text-muted sm:text-sm">{s.label}</div>
+            <div className="text-xs text-muted sm:text-sm">{s.label}</div>
             <div className={`mt-1 text-base font-bold tabular-nums sm:text-2xl ${s.tone}`}>
               {s.value}
             </div>
@@ -595,7 +595,7 @@ export default async function BillingPage({
                     </div>
                   </div>
                   <span
-                    className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide ${STATUS_STYLE[b.status]}`}
+                    className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide ${STATUS_STYLE[b.status]}`}
                   >
                     {b.status[0] + b.status.slice(1).toLowerCase()}
                   </span>
@@ -603,22 +603,22 @@ export default async function BillingPage({
 
                 <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-surface/70 p-3 text-center">
                   <div>
-                    <div className="text-[11px] text-muted">Total</div>
+                    <div className="text-xs text-muted">Total</div>
                     <div className="mt-0.5 font-bold tabular-nums text-ink">{money(amount)}</div>
                   </div>
                   <div>
-                    <div className="text-[11px] text-muted">Paid</div>
+                    <div className="text-xs text-muted">Paid</div>
                     <div className={`mt-0.5 font-bold tabular-nums ${paid > 0 ? "text-good" : "text-faint"}`}>
                       {paid > 0 ? money(paid) : "—"}
                     </div>
                     {paidAll !== paid && (
-                      <div className="text-[10px] tabular-nums text-faint">
+                      <div className="text-xs tabular-nums text-faint">
                         {money(paidAll)} all time
                       </div>
                     )}
                   </div>
                   <div>
-                    <div className="text-[11px] text-muted">Balance</div>
+                    <div className="text-xs text-muted">Balance</div>
                     <div className={`mt-0.5 font-bold tabular-nums ${balance > 0 ? "text-warn" : "text-faint"}`}>
                       {balance > 0 ? money(balance) : "—"}
                     </div>
@@ -669,7 +669,7 @@ export default async function BillingPage({
         <div className="hidden overflow-x-auto rounded-2xl border border-line/80 bg-white shadow-card lg:block">
           <table className="w-full border-collapse text-sm sm:min-w-[46rem]">
             <thead>
-              <tr className="border-b border-line/70 bg-surface/60 text-[11px] uppercase tracking-wider text-faint">
+              <tr className="border-b border-line/70 bg-surface/60 text-xs uppercase tracking-wider text-faint">
                 <SortHeader label="Job" col="job" sort={sort} dir={dir} base={sortBase} />
                 <SortHeader label="Status" col="status" sort={sort} dir={dir} base={sortBase} />
                 <SortHeader label="Total" col="total" sort={sort} dir={dir} base={sortBase} align="right" thClass="hidden md:table-cell" />
@@ -703,7 +703,7 @@ export default async function BillingPage({
                     {/* Status + how it was paid */}
                     <td className="px-3 py-4 sm:px-5">
                       <span
-                        className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide ${STATUS_STYLE[b.status]}`}
+                        className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide ${STATUS_STYLE[b.status]}`}
                       >
                         {b.status[0] + b.status.slice(1).toLowerCase()}
                       </span>
@@ -742,7 +742,7 @@ export default async function BillingPage({
                         {paid > 0 ? money(paid) : "—"}
                       </div>
                       {paidAll !== paid && (
-                        <div className="text-[11px] tabular-nums text-faint">
+                        <div className="text-xs tabular-nums text-faint">
                           {money(paidAll)} all time
                         </div>
                       )}
@@ -838,13 +838,13 @@ export default async function BillingPage({
                 <Link
                   href={billingHref({ ...baseParams, page: page - 1 })}
                   aria-label="Previous page"
-                  className="inline-flex h-8 items-center gap-1 rounded-full border border-line bg-white px-2 font-semibold text-ink shadow-sm transition hover:bg-chrome-100 sm:px-3"
+                  className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full sm:h-9 sm:min-w-0 border border-line bg-white px-2 font-semibold text-ink shadow-sm transition hover:bg-chrome-100 sm:px-3"
                 >
                   <Icon name="chevron" size={14} className="rotate-90" />
                   <span className="hidden sm:inline">Previous</span>
                 </Link>
               ) : (
-                <span className="inline-flex h-8 items-center gap-1 rounded-full border border-line/60 px-2 font-semibold text-faint sm:px-3">
+                <span className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full sm:h-9 sm:min-w-0 border border-line/60 px-2 font-semibold text-faint sm:px-3">
                   <Icon name="chevron" size={14} className="rotate-90" />
                   <span className="hidden sm:inline">Previous</span>
                 </span>
@@ -856,13 +856,13 @@ export default async function BillingPage({
                 <Link
                   href={billingHref({ ...baseParams, page: page + 1 })}
                   aria-label="Next page"
-                  className="inline-flex h-8 items-center gap-1 rounded-full border border-line bg-white px-2 font-semibold text-ink shadow-sm transition hover:bg-chrome-100 sm:px-3"
+                  className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full sm:h-9 sm:min-w-0 border border-line bg-white px-2 font-semibold text-ink shadow-sm transition hover:bg-chrome-100 sm:px-3"
                 >
                   <span className="hidden sm:inline">Next</span>
                   <Icon name="chevron" size={14} className="-rotate-90" />
                 </Link>
               ) : (
-                <span className="inline-flex h-8 items-center gap-1 rounded-full border border-line/60 px-2 font-semibold text-faint sm:px-3">
+                <span className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full sm:h-9 sm:min-w-0 border border-line/60 px-2 font-semibold text-faint sm:px-3">
                   <span className="hidden sm:inline">Next</span>
                   <Icon name="chevron" size={14} className="-rotate-90" />
                 </span>

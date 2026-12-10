@@ -52,7 +52,7 @@ export default async function EstimatesPage() {
         <div className="overflow-x-auto rounded-2xl border border-line/80 bg-white shadow-card">
           <table className="w-full border-collapse text-sm">
             <thead>
-              <tr className="border-b border-line/70 bg-surface/60 text-[11px] uppercase tracking-wider text-faint">
+              <tr className="border-b border-line/70 bg-surface/60 text-xs uppercase tracking-wider text-faint">
                 <th className="px-4 py-3 text-left font-semibold sm:px-5">Client</th>
                 <th className="px-4 py-3 text-left font-semibold sm:px-5">Status</th>
                 <th className="px-4 py-3 text-right font-semibold sm:px-5">Total</th>
@@ -65,7 +65,7 @@ export default async function EstimatesPage() {
                 <tr key={e.id} className="transition-colors hover:bg-chrome-100/40">
                   <td className="px-4 py-4 font-semibold text-ink sm:px-5">{e.clientName}</td>
                   <td className="px-4 py-4 sm:px-5">
-                    <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide ${STATUS_STYLE[e.status]}`}>
+                    <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide ${STATUS_STYLE[e.status]}`}>
                       {e.status[0] + e.status.slice(1).toLowerCase()}
                     </span>
                   </td>

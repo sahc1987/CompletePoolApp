@@ -304,7 +304,7 @@ export default function EditTaskModal({
                 defaultValue={time}
                 className={inputClass}
               />
-              <p className="mt-1 text-[11px] text-faint">
+              <p className="mt-1 text-xs text-faint">
                 Open {workStart}–{workEnd}
               </p>
             </div>

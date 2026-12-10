@@ -80,7 +80,7 @@ export default function AddressMap({
     <div className="overflow-hidden rounded-2xl border border-line bg-white">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 bg-surface/60 px-4 py-2.5">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-faint">
+          <p className="text-xs font-semibold uppercase tracking-wider text-faint">
             {label}
           </p>
           <p className="truncate text-sm font-medium text-ink">{address}</p>

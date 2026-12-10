@@ -197,7 +197,7 @@ export default function LoginPage() {
   return (
     <main className="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
       {/* Brand panel — cinematic blue→teal hero with a slow caustic drift */}
-      <section className="relative hidden overflow-hidden bg-gradient-to-br from-navy-900 via-[#0c3a5e] to-[#0a5566] lg:flex lg:flex-col lg:justify-between lg:p-14 xl:p-16">
+      <section className="relative hidden overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-teal-850 lg:flex lg:flex-col lg:justify-between lg:p-14 xl:p-16">
         {/* Layered glows — the light in the water. */}
         <div className="pointer-events-none absolute -right-32 -top-32 h-[30rem] w-[30rem] animate-drift rounded-full bg-teal-400/25 blur-3xl" />
         <div
@@ -244,12 +244,10 @@ export default function LoginPage() {
           >
             Run every job,
             <br />
-            <span className="bg-gradient-to-r from-teal-400 to-teal-300 bg-clip-text text-transparent">
-              start to signed.
-            </span>
+            <span className="text-teal-300">start to signed.</span>
           </h1>
           <p
-            className="mt-5 animate-rise text-[15px] leading-relaxed text-white/70"
+            className="mt-5 animate-rise text-[15px] leading-relaxed text-white/80"
             style={{ animationDelay: "180ms" }}
           >
             Scheduling, worker assignments, materials, and estimates — the whole
@@ -270,7 +268,7 @@ export default function LoginPage() {
                   <span className="block text-[15px] font-semibold text-white">
                     {h.title}
                   </span>
-                  <span className="mt-0.5 block text-sm text-white/60">
+                  <span className="mt-0.5 block text-sm text-white/80">
                     {h.body}
                   </span>
                 </span>
@@ -279,7 +277,7 @@ export default function LoginPage() {
           </ul>
         </div>
 
-        <p className="relative text-xs text-white/45">
+        <p className="relative text-xs text-white/75">
           © {new Date().getFullYear()} Complete Pool Service Inc.
         </p>
       </section>
