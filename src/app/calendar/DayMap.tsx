@@ -225,14 +225,20 @@ export default function DayMap({
                     selectedId === s.taskId ? "bg-chrome-100" : "hover:bg-surface"
                   }`}
                 >
+                  {/* 44px hit area around a 28px marker; the negative margin
+                      keeps the row's layout where it was. */}
                   <button
                     type="button"
                     onClick={() => setSelectedId(s.taskId)}
-                    className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white"
-                    style={{ background: colorFor(s.workerId) }}
-                    aria-label={`Stop ${s.order}`}
+                    className="-mx-2 -mb-2 -mt-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-full"
+                    aria-label={`Stop ${s.order}: ${s.clientName}`}
                   >
-                    {s.order}
+                    <span
+                      className="grid h-7 w-7 place-items-center rounded-full text-[13px] font-bold text-white"
+                      style={{ background: colorFor(s.workerId) }}
+                    >
+                      {s.order}
+                    </span>
                   </button>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">

@@ -239,7 +239,9 @@ export default function NotificationBell() {
   }
 
   return (
-    <div className="relative" ref={ref}>
+    // Not positioned on phones, so the panel anchors to the sticky header
+    // instead of the bell (see below).
+    <div className="sm:relative" ref={ref}>
       <button
         ref={buttonRef}
         onClick={() => {
@@ -262,13 +264,14 @@ export default function NotificationBell() {
 
       {open && (
         // On phones the bell sits well in from the right edge, so a 20rem panel
-        // anchored to it ran off the left side of the screen; pin it to the
-        // viewport there instead.
+        // anchored to it ran off the left side of the screen. There it hangs
+        // from the sticky header's bottom edge at full width instead, which
+        // also clears the demo banner whatever the scroll position.
         <div
           id={panelId}
           role="region"
           aria-label="Notifications"
-          className="fixed inset-x-4 top-16 z-50 overflow-hidden rounded-2xl border border-line bg-white shadow-lift sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80"
+          className="absolute inset-x-4 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-line bg-white shadow-lift sm:inset-x-auto sm:right-0 sm:w-80"
         >
           <div className="flex items-center justify-between border-b border-line py-1.5 pl-4 pr-2">
             <span className="text-sm font-semibold text-ink">Notifications</span>

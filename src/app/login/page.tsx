@@ -195,7 +195,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
+    <main className="grid flex-1 lg:grid-cols-[1.1fr_1fr]">
       {/* Brand panel — cinematic blue→teal hero with a slow caustic drift */}
       <section className="relative hidden overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-teal-850 lg:flex lg:flex-col lg:justify-between lg:p-14 xl:p-16">
         {/* Layered glows — the light in the water. */}
@@ -230,14 +230,6 @@ export default function LoginPage() {
         />
 
         <div className="relative max-w-lg">
-          <span
-            className="mb-6 inline-flex animate-rise items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white/85 backdrop-blur-sm"
-            style={{ animationDelay: "60ms" }}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-            <span>Field operations platform</span>
-          </span>
-
           <h1
             className="animate-rise text-[2.75rem] font-bold leading-[1.08] tracking-tight text-white xl:text-5xl"
             style={{ animationDelay: "120ms" }}
@@ -349,14 +341,14 @@ export default function LoginPage() {
                     onKeyUp={trackCaps}
                     onKeyDown={trackCaps}
                     onBlur={() => setCapsOn(false)}
-                    className={`${inputClass} pl-12 pr-12`}
+                    className={`${inputClass} pl-12 pr-14`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     aria-pressed={showPassword}
-                    className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-faint transition hover:bg-chrome-100 hover:text-navy-700"
+                    className="absolute right-1.5 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-faint transition hover:bg-chrome-100 hover:text-navy-700"
                   >
                     <Icon className="h-5 w-5">
                       {showPassword ? (

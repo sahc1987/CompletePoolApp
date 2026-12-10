@@ -68,9 +68,9 @@ export default async function UsersPage() {
         {rows.map(({ u, isSelf, administrable, locked }) => (
           <div
             key={u.id}
-            className={`rounded-2xl border border-line/80 bg-white p-4 shadow-card ${
-              u.active ? "" : "opacity-70"
-            }`}
+            // No fade for disabled teammates: opacity pulled their text under
+            // AA contrast. The grey avatar and "Disabled" pill carry the state.
+            className="rounded-2xl border border-line/80 bg-white p-4 shadow-card"
           >
             <div className="flex items-start gap-3">
               <div

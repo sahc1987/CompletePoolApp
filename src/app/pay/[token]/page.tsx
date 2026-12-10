@@ -26,7 +26,7 @@ export default async function PayPage({ params: paramsP }: { params: Promise<{ t
   const contact = [invoice.companyPhone, invoice.companyEmail].filter(Boolean).join(" · ");
 
   return (
-    <main className="min-h-screen bg-surface px-4 py-8 sm:py-14">
+    <main className="flex-1 bg-surface px-4 py-8 sm:py-14">
       <div className="mx-auto max-w-lg">
         <img
           src="/logo-header.svg"

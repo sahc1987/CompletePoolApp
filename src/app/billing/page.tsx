@@ -417,14 +417,14 @@ export default async function BillingPage({
             <Link
               href={billingHref({ ...baseParams, from: prevDay })}
               aria-label="Previous day"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink shadow-sm transition hover:bg-chrome-100"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-ink shadow-sm transition hover:bg-chrome-100 sm:h-9 sm:w-9"
             >
               <Icon name="chevron" size={14} className="rotate-90" />
             </Link>
             <Link
               href={billingHref({ ...baseParams, from: nextDay })}
               aria-label="Next day"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink shadow-sm transition hover:bg-chrome-100"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-ink shadow-sm transition hover:bg-chrome-100 sm:h-9 sm:w-9"
             >
               <Icon name="chevron" size={14} className="-rotate-90" />
             </Link>

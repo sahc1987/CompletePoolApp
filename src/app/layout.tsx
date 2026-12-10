@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ToastProvider } from "@/components/Toast";
-import DemoBanner from "@/components/DemoBanner";
+import TestEnvironmentBanner from "@/components/TestEnvironmentBanner";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -18,8 +18,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   // the browser's default serif.
   return (
     <html lang="en" className={inter.variable}>
-      <body className="font-sans">
-        <DemoBanner />
+      {/* A flex column so each page's <main> (flex-1) fills the screen below
+          the test-environment banner instead of adding the banner's height
+          as a scrollbar. */}
+      <body className="flex min-h-dvh flex-col font-sans">
+        <TestEnvironmentBanner />
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

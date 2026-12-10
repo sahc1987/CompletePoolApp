@@ -29,7 +29,7 @@ export default async function PayDonePage({
   const invoice = outcome === "invalid" ? null : await getPublicInvoice(params.token);
 
   return (
-    <main className="min-h-screen bg-surface px-4 py-8 sm:py-14">
+    <main className="flex-1 bg-surface px-4 py-8 sm:py-14">
       <div className="mx-auto max-w-lg">
         <img
           src="/logo-header.svg"

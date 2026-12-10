@@ -49,7 +49,7 @@ export default function AppShell({
   const links = NAV[role];
 
   return (
-    <div className="min-h-screen">
+    <div className="flex-1">
       {/* Renews the session cookie while this tab is in use — see the component. */}
       <SessionKeepAlive />
       {/* First stop for keyboard users: jumps past up to nine nav links. */}
