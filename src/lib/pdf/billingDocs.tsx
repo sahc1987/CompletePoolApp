@@ -160,6 +160,9 @@ const s = StyleSheet.create({
     fontFamily: "Helvetica-Bold",
     color: NAVY,
     letterSpacing: 5,
+    // react-pdf 4 measures this line too short without an explicit height,
+    // which pulled the doc number up into the title.
+    lineHeight: 1.2,
   },
   docNo: { fontSize: 10.5, fontFamily: "Helvetica-Bold", color: TEAL, marginTop: 2, letterSpacing: 0.6 },
 
@@ -264,6 +267,7 @@ const s = StyleSheet.create({
     fontSize: 7.5,
     fontFamily: "Helvetica-Bold",
     letterSpacing: 1.1,
+    lineHeight: 1.2, // same react-pdf 4 measuring issue as docTitle
     color: "#ffffff",
   },
 

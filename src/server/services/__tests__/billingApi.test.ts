@@ -68,6 +68,7 @@ const bill = (id: string, clientId: string, amount: number, paid: number[]) => (
   task: {
     id: `t-${id}`,
     date: new Date("2026-10-06T04:00:00Z"),
+    startTime: new Date("2026-10-06T13:00:00Z"),
     client: { id: clientId, name: `Client ${clientId}`, address: "1 Main St", phone: null, email: null },
     service: { name: "Weekly clean" },
     pool: { address: "1 Main St" },

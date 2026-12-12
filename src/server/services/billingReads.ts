@@ -79,6 +79,8 @@ export type BillRow = {
     id: string;
     /** Business-local midnight for the day the job was done. */
     date: string;
+    /** When the job starts; the reliable source for its day in any zone. */
+    startTime: string;
     serviceName: string;
     poolAddress: string;
     client: {
@@ -194,6 +196,7 @@ function toRow(b: BillWithRelations): BillRow {
     task: {
       id: b.task.id,
       date: requiredIso(b.task.date),
+      startTime: requiredIso(b.task.startTime),
       serviceName: b.task.service.name,
       poolAddress: b.task.pool.address,
       client: {
