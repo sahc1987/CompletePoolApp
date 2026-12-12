@@ -49,7 +49,7 @@ export default async function EstimatesPage() {
       {estimates.length === 0 ? (
         <p className="text-muted">No estimates yet.</p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-line/80 bg-white shadow-card">
+        <div className="overflow-x-auto rounded-lg border border-line/80 bg-white shadow-card">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-line/70 bg-surface/60 text-xs uppercase tracking-wider text-faint">

@@ -70,7 +70,7 @@ export default async function UsersPage() {
             key={u.id}
             // No fade for disabled teammates: opacity pulled their text under
             // AA contrast. The grey avatar and "Disabled" pill carry the state.
-            className="rounded-2xl border border-line/80 bg-white p-4 shadow-card"
+            className="rounded-lg border border-line/80 bg-white p-4 shadow-card"
           >
             <div className="flex items-start gap-3">
               <div
@@ -148,7 +148,7 @@ export default async function UsersPage() {
       </div>
 
       {/* Desktop: full table. */}
-      <div className="hidden overflow-x-auto rounded-2xl border border-line/80 bg-white shadow-card sm:block">
+      <div className="hidden overflow-x-auto rounded-lg border border-line/80 bg-white shadow-card sm:block">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b border-line/70 bg-surface/60 text-xs uppercase tracking-wider text-faint">

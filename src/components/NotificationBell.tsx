@@ -248,7 +248,7 @@ export default function NotificationBell() {
           setOpen((o) => !o);
           if (!open && unread > 0) markAllRead();
         }}
-        className="relative grid h-11 w-11 place-items-center rounded-full border border-line text-muted transition hover:bg-chrome-100 hover:text-ink sm:h-9 sm:w-9"
+        className="relative grid h-11 w-11 place-items-center rounded-lg text-chrome-100/80 transition hover:bg-white/10 hover:text-white"
         title="Notifications"
         aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`}
         aria-expanded={open}
@@ -256,7 +256,7 @@ export default function NotificationBell() {
       >
         <Icon name="bell" size={17} />
         {unread > 0 && (
-          <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-xs font-bold leading-none text-white">
+          <span className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-xs font-bold leading-none text-white ring-2 ring-navy-900">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -271,7 +271,7 @@ export default function NotificationBell() {
           id={panelId}
           role="region"
           aria-label="Notifications"
-          className="absolute inset-x-4 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-line bg-white shadow-lift sm:inset-x-auto sm:right-0 sm:w-80"
+          className="absolute inset-x-4 top-full z-50 mt-2 overflow-hidden rounded-lg border border-line bg-white shadow-lift sm:inset-x-auto sm:right-0 sm:w-80"
         >
           <div className="flex items-center justify-between border-b border-line py-1.5 pl-4 pr-2">
             <span className="text-sm font-semibold text-ink">Notifications</span>

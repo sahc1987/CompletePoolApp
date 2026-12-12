@@ -56,11 +56,13 @@ export default async function KpiPage() {
         subtitle="Revenue, margin, and worker performance from approved work."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* One panel ruled into cells, like a ledger, instead of six floating
+          cards. The 1px gap over a `line` background draws the rules. */}
+      <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line shadow-card sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((s) => (
-          <div key={s.label} className={card}>
+          <div key={s.label} className="bg-white px-5 py-4">
             <p className="text-sm text-muted">{s.label}</p>
-            <p className="mt-1 text-2xl font-bold text-navy-700">{s.value}</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums text-navy-900">{s.value}</p>
             <p className="mt-1 text-xs text-faint">{s.sub}</p>
           </div>
         ))}

@@ -159,7 +159,7 @@ export default function DayMap({
       <div className="grid gap-3 lg:grid-cols-[1fr_340px]">
         {/* isolate: Leaflet's panes use z-indexes up to 1000, which would
             otherwise draw over the job edit window opened from this map. */}
-        <div className="relative isolate h-[420px] overflow-hidden rounded-2xl border border-line/80 bg-white shadow-card sm:h-[560px]">
+        <div className="relative isolate h-[420px] overflow-hidden rounded-lg border border-line/80 bg-white shadow-card sm:h-[560px]">
           {route && (
             <DayMapCanvas
               stops={mapped}
@@ -171,7 +171,7 @@ export default function DayMap({
           )}
           {!loading && route && stops.length === 0 && (
             <div className="pointer-events-none absolute inset-0 z-[500] flex items-center justify-center">
-              <div className="rounded-2xl bg-white/95 px-5 py-3 text-sm font-medium text-muted shadow">
+              <div className="rounded-lg bg-white/95 px-5 py-3 text-sm font-medium text-muted shadow">
                 No jobs scheduled this day.
               </div>
             </div>
@@ -184,7 +184,7 @@ export default function DayMap({
         </div>
 
         {/* Stop list, in visit order */}
-        <div className="rounded-2xl border border-line/80 bg-white p-3 shadow-card lg:max-h-[560px] lg:overflow-y-auto">
+        <div className="rounded-lg border border-line/80 bg-white p-3 shadow-card lg:max-h-[560px] lg:overflow-y-auto">
           <div className="mb-2 flex items-center justify-between px-1">
             <span className="text-sm font-bold text-ink">
               {stops.length} stop{stops.length === 1 ? "" : "s"}

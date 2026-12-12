@@ -196,71 +196,36 @@ export default function LoginPage() {
 
   return (
     <main className="grid flex-1 lg:grid-cols-[1.1fr_1fr]">
-      {/* Brand panel — cinematic blue→teal hero with a slow caustic drift */}
-      <section className="relative hidden overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-teal-850 lg:flex lg:flex-col lg:justify-between lg:p-14 xl:p-16">
-        {/* Layered glows — the light in the water. */}
-        <div className="pointer-events-none absolute -right-32 -top-32 h-[30rem] w-[30rem] animate-drift rounded-full bg-teal-400/25 blur-3xl" />
-        <div
-          className="pointer-events-none absolute -bottom-40 -left-24 h-[32rem] w-[32rem] animate-drift rounded-full bg-teal-500/20 blur-3xl"
-          style={{ animationDelay: "-9s" }}
-        />
-        {/* Waterline: a pair of soft waves anchoring the bottom edge. */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1200 200"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-48 w-full"
-        >
-          <path
-            d="M0 120c150-45 300 45 450 30s300-90 450-60 250 75 300 60v50H0z"
-            fill="#14b8c9"
-            opacity="0.10"
-          />
-          <path
-            d="M0 150c180-40 320 35 500 25s280-65 430-40 220 55 270 45v20H0z"
-            fill="#3dd0de"
-            opacity="0.08"
-          />
-        </svg>
-
+      {/* Brand panel: the same solid navy as the app bar, so signing in and
+          the app read as one product. The teal rule at the bottom echoes the
+          active-page marker in the nav. */}
+      <section className="relative hidden border-b-4 border-teal-500 bg-navy-900 lg:flex lg:flex-col lg:justify-between lg:p-14 xl:p-16">
         <img
           src="/logo-header.svg"
           alt="Complete Pool Service Inc."
-          className="relative h-10 w-auto self-start brightness-0 invert animate-rise"
+          className="h-10 w-auto self-start brightness-0 invert"
         />
 
-        <div className="relative max-w-lg">
-          <h1
-            className="animate-rise text-[2.75rem] font-bold leading-[1.08] tracking-tight text-white xl:text-5xl"
-            style={{ animationDelay: "120ms" }}
-          >
+        <div className="max-w-lg">
+          <h1 className="text-[2.75rem] font-bold leading-[1.08] tracking-tight text-white xl:text-5xl">
             Run every job,
             <br />
-            <span className="text-teal-300">start to signed.</span>
+            start to signed.
           </h1>
-          <p
-            className="mt-5 animate-rise text-[15px] leading-relaxed text-white/80"
-            style={{ animationDelay: "180ms" }}
-          >
+          <p className="mt-5 text-[15px] leading-relaxed text-chrome-100/85">
             Scheduling, worker assignments, materials, and estimates — the whole
             operation for Complete Pool Service Inc., in one place.
           </p>
 
-          <ul className="mt-10 space-y-5">
-            {HIGHLIGHTS.map((h, i) => (
-              <li
-                key={h.title}
-                className="flex animate-rise items-start gap-4"
-                style={{ animationDelay: `${240 + i * 80}ms` }}
-              >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/10 text-teal-300 backdrop-blur-sm">
-                  <Icon className="h-5 w-5">{h.icon}</Icon>
-                </span>
+          <ul className="mt-10 divide-y divide-white/10 border-y border-white/10">
+            {HIGHLIGHTS.map((h) => (
+              <li key={h.title} className="flex items-start gap-3.5 py-4">
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-teal-300">{h.icon}</Icon>
                 <span>
                   <span className="block text-[15px] font-semibold text-white">
                     {h.title}
                   </span>
-                  <span className="mt-0.5 block text-sm text-white/80">
+                  <span className="mt-0.5 block text-sm text-chrome-100/85">
                     {h.body}
                   </span>
                 </span>
@@ -269,31 +234,27 @@ export default function LoginPage() {
           </ul>
         </div>
 
-        <p className="relative text-xs text-white/75">
+        <p className="text-xs text-chrome-100/80">
           © {new Date().getFullYear()} Complete Pool Service Inc.
         </p>
       </section>
 
       {/* Form panel */}
-      <section className="relative flex items-center justify-center px-5 py-10 sm:px-8">
-        {/* On small screens the hero is gone, so a faint teal wash keeps the
-            page from reading as a bare white form. */}
-        <div className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-teal-300/25 blur-3xl lg:hidden" />
-
-        <div className="relative w-full max-w-[26rem] animate-rise">
+      <section className="flex items-center justify-center px-5 py-10 sm:px-8">
+        <div className="w-full max-w-[26rem]">
           <img
             src="/logo-full.svg"
             alt="Complete Pool Service Inc."
             className="mx-auto mb-8 w-48 lg:hidden"
           />
 
-          <div className="rounded-3xl border border-line/70 bg-white/85 p-7 shadow-lift backdrop-blur-xl sm:p-9">
+          <div className="rounded-lg border border-line bg-white p-7 shadow-card sm:p-9">
             <div className="mb-7">
-              <h2 className="text-[26px] font-bold tracking-tight text-navy-900">
-                Welcome back
+              <h2 className="text-2xl font-bold tracking-tight text-navy-900">
+                Sign in
               </h2>
               <p className="mt-1.5 text-sm text-muted">
-                Sign in to your account to continue.
+                Use the email and password your administrator gave you.
               </p>
             </div>
 
@@ -401,7 +362,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading || locked}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-teal-700 to-teal-800 py-3.5 font-bold text-white shadow-sm transition hover:from-teal-800 hover:to-teal-900 hover:shadow-lift active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:shadow-sm"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-teal-700 py-3.5 font-semibold text-white transition hover:bg-teal-800 active:bg-teal-900 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading && (
                   <svg
@@ -441,7 +402,7 @@ export default function LoginPage() {
                   type="button"
                   onClick={enterDemo}
                   disabled={loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-teal-700/40 bg-teal-300/20 py-3 font-bold text-teal-800 transition hover:bg-teal-300/40 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-field/60 bg-white py-3 font-semibold text-navy-900 transition hover:border-field hover:bg-chrome-100 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Icon className="h-5 w-5">
                     <path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z" />

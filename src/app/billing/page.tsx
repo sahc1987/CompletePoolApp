@@ -358,15 +358,15 @@ export default async function BillingPage({
       {/* Date scope. It sits above the totals because it governs them —
           everything below describes the period selected here. */}
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-1 rounded-full border border-line bg-white p-1 shadow-sm sm:w-fit">
+        <div className="flex flex-wrap gap-1 rounded-lg border border-line bg-white p-0.5 sm:w-fit">
           {RANGES.map((key) => {
             const active = rangeKey === key;
             return (
               <Link
                 key={key}
                 href={billingHref({ ...baseParams, range: key === "all" ? undefined : key })}
-                className={`rounded-full px-4 py-1.5 text-center text-sm font-semibold transition ${
-                  active ? "bg-navy-700 text-white" : "text-ink hover:bg-chrome-100"
+                className={`rounded-md px-4 py-1.5 text-center text-sm font-semibold transition ${
+                  active ? "bg-navy-900 text-white" : "text-ink hover:bg-chrome-100"
                 }`}
               >
                 {RANGE_LABEL[key]}
@@ -387,7 +387,7 @@ export default async function BillingPage({
         <form
           method="get"
           action="/billing"
-          className="mb-6 flex flex-wrap items-end gap-3 rounded-2xl border border-line/80 bg-white p-4 shadow-card"
+          className="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-line/80 bg-white p-4 shadow-card"
         >
           <input type="hidden" name="range" value="day" />
           {filter !== "all" && <input type="hidden" name="status" value={filter} />}
@@ -445,7 +445,7 @@ export default async function BillingPage({
         <form
           method="get"
           action="/billing"
-          className="mb-6 flex flex-wrap items-end gap-3 rounded-2xl border border-line/80 bg-white p-4 shadow-card"
+          className="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-line/80 bg-white p-4 shadow-card"
         >
           <input type="hidden" name="range" value="custom" />
           {filter !== "all" && <input type="hidden" name="status" value={filter} />}
@@ -491,9 +491,9 @@ export default async function BillingPage({
         </form>
       )}
 
-      {/* A compact 3-up KPI strip on phones (one shared card, hairline
-          dividers) that expands into three roomy stat cards from sm up. */}
-      <div className="mb-6 grid grid-cols-3 divide-x divide-line/70 overflow-hidden rounded-2xl border border-line/80 bg-white shadow-card sm:gap-4 sm:divide-x-0 sm:border-0 sm:bg-transparent sm:shadow-none">
+      {/* The three totals read as one line of a ledger: a single panel split
+          by hairlines, not three floating cards. */}
+      <div className="mb-6 grid grid-cols-3 divide-x divide-line overflow-hidden rounded-lg border border-line bg-white shadow-card">
         {[
           { label: "Total billed", value: money(totalBilled), tone: "text-ink" },
           { label: "Collected", value: money(paidTotal), tone: "text-good" },
@@ -501,7 +501,7 @@ export default async function BillingPage({
         ].map((s) => (
           <div
             key={s.label}
-            className="px-3 py-4 text-center sm:rounded-2xl sm:border sm:border-line/80 sm:bg-white sm:p-6 sm:text-left sm:shadow-card"
+            className="px-3 py-4 text-center sm:px-5 sm:text-left"
           >
             <div className="text-xs text-muted sm:text-sm">{s.label}</div>
             <div className={`mt-1 text-base font-bold tabular-nums sm:text-2xl ${s.tone}`}>
@@ -543,15 +543,15 @@ export default async function BillingPage({
         </div>
       )}
 
-      <div className="mb-4 flex flex-wrap gap-1 rounded-full border border-line bg-white p-1 shadow-sm sm:w-fit">
+      <div className="mb-4 flex flex-wrap gap-1 rounded-lg border border-line bg-white p-0.5 sm:w-fit">
         {tabs.map((t) => {
           const active = filter === t.key;
           return (
             <Link
               key={t.key}
               href={billingHref({ ...baseParams, status: t.key === "all" ? undefined : t.key })}
-              className={`rounded-full px-4 py-1.5 text-center text-sm font-semibold transition ${
-                active ? "bg-navy-700 text-white" : "text-ink hover:bg-chrome-100"
+              className={`rounded-md px-4 py-1.5 text-center text-sm font-semibold transition ${
+                active ? "bg-navy-900 text-white" : "text-ink hover:bg-chrome-100"
               }`}
             >
               {t.label}
@@ -583,7 +583,7 @@ export default async function BillingPage({
             return (
               <div
                 key={b.id}
-                className="rounded-2xl border border-line/80 bg-white p-4 shadow-card"
+                className="rounded-lg border border-line/80 bg-white p-4 shadow-card"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -666,7 +666,7 @@ export default async function BillingPage({
 
         {/* Desktop (lg+): the sortable table. Below that the five row actions
             don't fit and were clipped off the right edge, so tablets get cards. */}
-        <div className="hidden overflow-x-auto rounded-2xl border border-line/80 bg-white shadow-card lg:block">
+        <div className="hidden overflow-x-auto rounded-lg border border-line/80 bg-white shadow-card lg:block">
           <table className="w-full border-collapse text-sm sm:min-w-[46rem]">
             <thead>
               <tr className="border-b border-line/70 bg-surface/60 text-xs uppercase tracking-wider text-faint">
@@ -811,7 +811,7 @@ export default async function BillingPage({
         <div className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
           <div className="flex items-center gap-2 text-sm text-muted">
             <span className="hidden sm:inline">Rows per page</span>
-            <div className="flex gap-1 rounded-full border border-line bg-white p-1 shadow-sm">
+            <div className="flex gap-1 rounded-lg border border-line bg-white p-0.5">
               {PER_OPTIONS.map((n) => (
                 <Link
                   key={n}
@@ -819,8 +819,8 @@ export default async function BillingPage({
                     ...baseParams,
                     per: n === DEFAULT_PER ? undefined : n,
                   })}
-                  className={`rounded-full px-3 py-1 text-sm font-semibold transition ${
-                    per === n ? "bg-navy-700 text-white" : "text-ink hover:bg-chrome-100"
+                  className={`rounded-md px-3 py-1 text-sm font-semibold transition ${
+                    per === n ? "bg-navy-900 text-white" : "text-ink hover:bg-chrome-100"
                   }`}
                 >
                   {n}

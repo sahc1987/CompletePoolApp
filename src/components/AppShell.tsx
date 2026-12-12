@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Role } from "@prisma/client";
@@ -36,6 +37,54 @@ const NAV: Record<Role, NavLink[]> = {
   ],
 };
 
+/**
+ * The nav row. The current page is marked by weight plus a teal rule along the
+ * bar's bottom edge (not colour alone), and inactive links stay at a tinted
+ * blue-white that still clears 4.5:1 on navy-900.
+ */
+function NavLinks({
+  links,
+  pathname,
+  className,
+}: {
+  links: NavLink[];
+  pathname: string;
+  className: string;
+}) {
+  // On a phone the row scrolls sideways, so bring the current page into view
+  // rather than leaving "Billing" or "Settings" hidden past the right edge.
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = ref.current;
+    const current = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !current || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollLeft = current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
+  }, [pathname]);
+
+  return (
+    <nav ref={ref} aria-label="Main" className={`${className} h-12 self-stretch xl:h-auto`}>
+      {links.map((link) => {
+        const active = pathname === link.href || pathname.startsWith(link.href + "/");
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-current={active ? "page" : undefined}
+            className={`relative inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-3 text-sm transition after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t-sm ${
+              active
+                ? "font-semibold text-white after:bg-teal-500"
+                : "font-medium text-chrome-100/80 hover:text-white hover:after:bg-white/25"
+            }`}
+          >
+            <Icon name={link.icon} size={16} />
+            {link.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
 export default function AppShell({
   role,
   name,
@@ -59,48 +108,34 @@ export default function AppShell({
       >
         Skip to content
       </a>
-      {/* Near-opaque instead of backdrop-blur: the blur re-renders the whole
-          strip on every scroll frame, which low-end phones feel. */}
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-white/95">
-        {/* Top row: logo + identity */}
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5">
-          <Link href="/calendar" className="shrink-0">
-            <img src="/logo-header.svg" alt="Complete Pool Service Inc." className="h-9" />
+      {/* One solid navy bar: logo, nav, and account share a single row on
+          desktop. Below xl the nav drops to its own scrolling row rather than
+          wrapping, so the header height never jumps between roles. */}
+      <header className="sticky top-0 z-40 bg-navy-900 text-white">
+        <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 xl:h-16">
+          <Link href="/calendar" className="shrink-0 py-3 xl:py-0">
+            <img
+              src="/logo-header.svg"
+              alt="Complete Pool Service Inc."
+              className="h-8 brightness-0 invert"
+            />
           </Link>
-          <div className="flex shrink-0 items-center gap-2.5">
+          <NavLinks links={links} pathname={pathname} className="hidden xl:flex" />
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             <NotificationBell />
             <UserMenu name={name} role={role} />
           </div>
         </div>
-
-        {/* Nav strip: cinematic blue→teal band echoing the reference hero,
-            with icon pills. A hairline teal glow separates it from the body. */}
-        <nav className="border-b border-teal-500/30 bg-gradient-to-r from-navy-900 via-navy-800 to-teal-850">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-1 px-3 py-1.5">
-            {links.map((link) => {
-              const active =
-                pathname === link.href || pathname.startsWith(link.href + "/");
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
-                    active
-                      ? "bg-teal-500 text-navy-900 shadow-sm"
-                      : "text-white/85 hover:bg-white/15 hover:text-white"
-                  }`}
-                >
-                  <Icon name={link.icon} size={16} />
-                  {link.label}
-                </Link>
-              );
-            })}
-          </div>
-        </nav>
+        <div className="border-t border-white/10 xl:hidden">
+          <NavLinks
+            links={links}
+            pathname={pathname}
+            className="scroll-quiet relative mx-auto flex max-w-7xl overflow-x-auto px-2"
+          />
+        </div>
       </header>
 
-      <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-8 focus:outline-none">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-7xl px-4 py-8 focus:outline-none">
         {children}
       </main>
     </div>

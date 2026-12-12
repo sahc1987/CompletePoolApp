@@ -44,19 +44,19 @@ export default function UserMenu({ name, role }: { name: string; role: Role }) {
       <button
         ref={buttonRef}
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 rounded-full border border-line py-1.5 pl-1.5 pr-2.5 transition hover:bg-chrome-100 sm:py-1 sm:pl-1"
+        className="flex min-h-11 items-center gap-2 rounded-lg py-1 pl-1 pr-2 text-white transition hover:bg-white/10"
         aria-label={`Account menu for ${name}`}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
       >
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-navy-700 text-xs font-bold text-white">
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-teal-500 text-xs font-bold text-navy-900">
           {initials(name)}
         </span>
         <span className="hidden text-left sm:block">
-          <span className="block text-xs font-semibold leading-tight text-ink">{name}</span>
-          <span className="block text-xs leading-tight text-faint">{roleLabel}</span>
+          <span className="block text-xs font-semibold leading-tight text-white">{name}</span>
+          <span className="block text-xs leading-tight text-chrome-100/80">{roleLabel}</span>
         </span>
-        <span className={`text-faint transition ${open ? "rotate-180" : ""}`}>
+        <span className={`text-chrome-100/80 transition ${open ? "rotate-180" : ""}`}>
           <Icon name="chevron" size={16} />
         </span>
       </button>
@@ -64,7 +64,7 @@ export default function UserMenu({ name, role }: { name: string; role: Role }) {
       {open && (
         <div
           id={panelId}
-          className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-2xl border border-line bg-white shadow-lift"
+          className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-lg border border-line bg-white shadow-lift"
         >
           <div className="border-b border-line px-4 py-3">
             <div className="text-sm font-semibold text-ink">{name}</div>

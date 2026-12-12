@@ -94,7 +94,7 @@ export default function DaySummary({
       });
 
   return (
-    <section className="mt-6 rounded-2xl border border-line/80 bg-white shadow-card">
+    <section className="mt-6 rounded-lg border border-line/80 bg-white shadow-card">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line/70 px-5 py-3.5">
         <div>
           <h2 className="text-base font-semibold text-ink">

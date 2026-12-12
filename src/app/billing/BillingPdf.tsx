@@ -3,6 +3,7 @@
 import { useState } from "react";
 import QRCode from "qrcode";
 import { pdf } from "@react-pdf/renderer";
+import { useToast } from "@/components/Toast";
 import {
   InvoiceDoc,
   LOGO_SRC_H,
@@ -89,6 +90,7 @@ function DownloadButton({
   className?: string;
 }) {
   const [busy, setBusy] = useState(false);
+  const toast = useToast();
 
   async function download() {
     setBusy(true);
@@ -107,7 +109,11 @@ function DownloadButton({
       a.href = url;
       a.download = filename;
       a.click();
-      URL.revokeObjectURL(url);
+      // Revoking in the same tick can cancel the download in Firefox/Safari.
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    } catch {
+      // A failed render used to vanish silently: the button just reset.
+      toast(`Couldn't create the ${label.toLowerCase()} PDF. Try again.`);
     } finally {
       setBusy(false);
     }

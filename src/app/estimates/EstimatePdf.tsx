@@ -146,7 +146,7 @@ export default function EstimatePdf({ data }: { data: EstimatePdfData }) {
     <button
       onClick={download}
       disabled={busy}
-      className="rounded-full bg-gradient-to-b from-teal-700 to-teal-800 px-5 py-2.5 font-bold text-white shadow-sm transition hover:from-teal-800 hover:to-teal-900 disabled:opacity-60"
+      className="rounded-lg bg-teal-700 px-5 py-2.5 font-semibold text-white transition hover:bg-teal-800 disabled:opacity-60"
     >
       {busy ? "Generating…" : "Download PDF"}
     </button>

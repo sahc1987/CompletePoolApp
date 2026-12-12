@@ -2,14 +2,16 @@
 const isDev = process.env.NODE_ENV !== "production";
 
 // Next injects inline bootstrap scripts, so script-src needs 'unsafe-inline';
-// dev also needs 'unsafe-eval' for hot reload.
+// dev also needs 'unsafe-eval' for hot reload. react-pdf 4 lays out PDFs with
+// a WebAssembly module it loads from a data: URL, hence 'wasm-unsafe-eval'
+// (WebAssembly only; JS eval stays blocked) and data: in connect-src.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.supabase.co https://photon.komoot.io", // address suggestions
+  "connect-src 'self' data: https://*.supabase.co https://photon.komoot.io", // address suggestions
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self' https://checkout.stripe.com",

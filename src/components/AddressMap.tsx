@@ -77,7 +77,7 @@ export default function AddressMap({
   if (!address.trim()) return null;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-white">
+    <div className="overflow-hidden rounded-lg border border-line bg-white">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 bg-surface/60 px-4 py-2.5">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wider text-faint">

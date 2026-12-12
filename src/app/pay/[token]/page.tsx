@@ -34,7 +34,7 @@ export default async function PayPage({ params: paramsP }: { params: Promise<{ t
           className="mx-auto mb-8 h-12 w-auto"
         />
 
-        <div className="overflow-hidden rounded-3xl border border-line/80 bg-white shadow-card">
+        <div className="overflow-hidden rounded-xl border border-line/80 bg-white shadow-card">
           <div className="bg-navy-700 px-6 py-5 text-white">
             <div className="text-xs font-semibold uppercase tracking-widest text-white/70">
               Invoice {invoice.invoiceNo}
@@ -88,7 +88,7 @@ export default async function PayPage({ params: paramsP }: { params: Promise<{ t
             </dl>
 
             <div
-              className={`mt-5 flex items-center justify-between rounded-2xl px-5 py-4 ${
+              className={`mt-5 flex items-center justify-between rounded-lg px-5 py-4 ${
                 settled ? "bg-good/10 text-good" : "bg-chrome-100 text-navy-900"
               }`}
             >

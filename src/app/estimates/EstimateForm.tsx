@@ -29,15 +29,15 @@ export default function EstimateForm({ clients }: { clients: Client[] }) {
   );
 
   const tabClass = (active: boolean) =>
-    `flex-1 rounded-full px-4 py-1.5 text-sm font-semibold transition ${
-      active ? "bg-navy-700 text-white" : "text-ink hover:bg-chrome-100"
+    `flex-1 rounded-md px-4 py-1.5 text-sm font-semibold transition ${
+      active ? "bg-navy-900 text-white" : "text-ink hover:bg-chrome-100"
     }`;
 
   return (
     <form action={formAction} className="space-y-4">
       <input type="hidden" name="mode" value={mode} />
 
-      <div className="flex rounded-full border border-line bg-white p-0.5 shadow-sm">
+      <div className="flex rounded-lg border border-line bg-white p-0.5">
         <button
           type="button"
           onClick={() => setMode("existing")}

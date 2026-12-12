@@ -3,9 +3,10 @@
 @tailwind utilities;
 
 :root {
-  /* Soft layered shadows used on cards and popovers. */
-  --shadow-card: 0 1px 2px rgba(11, 42, 99, 0.04), 0 4px 16px rgba(11, 42, 99, 0.06);
-  --shadow-lift: 0 2px 6px rgba(11, 42, 99, 0.08), 0 12px 32px rgba(11, 42, 99, 0.12);
+  /* Cards sit on a 1px edge, not a glow: the shadow only lifts them off the
+     page by a hair. Popovers and menus get a real, offset shadow. */
+  --shadow-card: 0 1px 2px rgba(11, 42, 99, 0.05);
+  --shadow-lift: 0 4px 12px rgba(11, 42, 99, 0.12), 0 1px 3px rgba(11, 42, 99, 0.08);
 
   /* Calendar job fills, read by CalendarView. Each carries white text at AA;
      cancelled is a pale fill with slate text instead. */
@@ -29,19 +30,10 @@ body {
   background: theme("colors.surface");
 }
 
-/* Blue-to-teal gradient wash echoing the reference hero: a cool teal glow
-   top-right, a soft blue bottom-left, over the near-white app surface.
-   Painted on a fixed layer rather than with `background-attachment: fixed`,
-   which makes mobile browsers repaint the whole page on every scroll frame. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(1200px 600px at 100% -10%, #d8f3f6 0%, transparent 55%),
-    radial-gradient(1000px 500px at -10% 110%, theme("colors.chrome.100") 0%, transparent 50%);
+/* Money and counts line up in columns everywhere, not only where a component
+   remembered to ask for it. */
+table {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Visible keyboard focus in the brand teal, not the browser default. */
@@ -94,8 +86,8 @@ input[type="radio"] {
   --fc-button-border-color: theme("colors.line");
   --fc-button-hover-bg-color: theme("colors.chrome.100");
   --fc-button-hover-border-color: theme("colors.chrome.400");
-  --fc-button-active-bg-color: theme("colors.navy.700");
-  --fc-button-active-border-color: theme("colors.navy.700");
+  --fc-button-active-bg-color: theme("colors.navy.900");
+  --fc-button-active-border-color: theme("colors.navy.900");
 }
 
 .calendar-shell .fc {
@@ -114,7 +106,7 @@ input[type="radio"] {
   color: theme("colors.ink");
 }
 .calendar-shell .fc .fc-button {
-  border-radius: 9999px;
+  border-radius: 0.5rem;
   padding: 0.4rem 0.9rem;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -211,7 +203,7 @@ input[type="radio"] {
 
 /* Frame --------------------------------------------------------------- */
 .calendar-shell .fc .fc-scrollgrid {
-  border-radius: 0.85rem;
+  border-radius: 0.5rem;
   overflow: hidden;
 }
 /* The surrounding card already draws an edge. */
@@ -221,62 +213,26 @@ input[type="radio"] {
   border-right-width: 0;
 }
 
-/* ---------------------------------------------------------------------
-   Sign-in screen.
-
-   The hero panel is the first thing anyone sees, so it gets a little more
-   than a flat gradient: a slow-drifting caustic sheen (the light you see on
-   the floor of a pool) and a staggered entrance for the copy. All of it is
-   dropped for users who ask for reduced motion.
-   ------------------------------------------------------------------- */
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(2%, -3%, 0) scale(1.08);
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.animate-drift {
-  animation: drift 18s ease-in-out infinite;
-}
-
-.animate-rise {
-  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-drift,
-  .animate-rise {
-    animation: none;
-  }
-}
-
 /* Utility helpers layered on top of Tailwind. */
 @layer components {
+  /* A row that still scrolls sideways by touch or trackpad, without a grey
+     browser scrollbar drawn across the navy app bar. */
+  .scroll-quiet {
+    scrollbar-width: none;
+  }
+  .scroll-quiet::-webkit-scrollbar {
+    display: none;
+  }
   .shadow-card {
     box-shadow: var(--shadow-card);
   }
   .shadow-lift {
     box-shadow: var(--shadow-lift);
   }
-  /* Two-tone brand heading: dark base with a teal accent word, echoing the
-     reference hero's "Your Perfect Pool". */
+  /* Formerly a teal second word in page titles. Titles are one colour now;
+     kept as a no-op so any heading still using it renders plainly. */
   .accent {
-    @apply text-teal-700;
+    color: inherit;
   }
   /* Native <select> with a custom chevron so it matches text inputs. */
   .form-select {

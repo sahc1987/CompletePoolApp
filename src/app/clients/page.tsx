@@ -127,7 +127,7 @@ export default async function ClientsPage({
         </p>
       ) : (
         <>
-        <div className="overflow-x-auto rounded-2xl border border-line/80 bg-white shadow-card">
+        <div className="overflow-x-auto rounded-lg border border-line/80 bg-white shadow-card">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-line/70 bg-surface/60 text-xs uppercase tracking-wider text-faint">
@@ -164,7 +164,7 @@ export default async function ClientsPage({
         <div className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
           <div className="flex items-center gap-2 text-sm text-muted">
             <span className="hidden sm:inline">Rows per page</span>
-            <div className="flex gap-1 rounded-full border border-line bg-white p-1 shadow-sm">
+            <div className="flex gap-1 rounded-lg border border-line bg-white p-0.5">
               {PER_OPTIONS.map((n) => (
                 <Link
                   key={n}
@@ -172,8 +172,8 @@ export default async function ClientsPage({
                     ...baseParams,
                     per: n === DEFAULT_PER ? undefined : n,
                   })}
-                  className={`rounded-full px-3 py-1 text-sm font-semibold transition ${
-                    per === n ? "bg-navy-700 text-white" : "text-ink hover:bg-chrome-100"
+                  className={`rounded-md px-3 py-1 text-sm font-semibold transition ${
+                    per === n ? "bg-navy-900 text-white" : "text-ink hover:bg-chrome-100"
                   }`}
                 >
                   {n}

@@ -158,7 +158,7 @@ export function Modal({
         onMouseDown={(e) => e.stopPropagation()}
         // `text-left`: triggers often sit in right-aligned table cells, and the
         // dialog would otherwise inherit that alignment.
-        className={`flex max-h-[92vh] w-full flex-col rounded-t-3xl border border-line bg-white text-left shadow-lift sm:max-h-[90vh] sm:rounded-2xl ${SIZE[size]}`}
+        className={`flex max-h-[92vh] w-full flex-col rounded-t-3xl border border-line bg-white text-left shadow-lift sm:max-h-[90vh] sm:rounded-lg ${SIZE[size]}`}
       >
         <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line/70 px-6 py-4">
           <div className="min-w-0">

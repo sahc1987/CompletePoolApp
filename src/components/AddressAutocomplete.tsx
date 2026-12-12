@@ -201,7 +201,7 @@ export default function AddressAutocomplete({
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-20 mt-1 w-full overflow-hidden rounded-2xl border border-line bg-white shadow-card"
+          className="absolute z-20 mt-1 w-full overflow-hidden rounded-lg border border-line bg-white shadow-card"
         >
           {suggestions.map((s, i) => (
             <li

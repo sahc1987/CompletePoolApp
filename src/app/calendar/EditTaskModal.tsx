@@ -130,7 +130,7 @@ export default function EditTaskModal({
     >
       <>
         {/* Finish the job and take payment without leaving the calendar. */}
-        <div className="mb-5 rounded-2xl border border-line/70 bg-surface p-4">
+        <div className="mb-5 rounded-lg border border-line/70 bg-surface p-4">
           <div className="mb-3 flex items-center justify-between gap-3">
             <span className="text-[15px] font-bold text-navy-900">
               Job status

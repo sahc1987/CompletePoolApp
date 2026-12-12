@@ -41,7 +41,7 @@ export default function SubmitTaskForm({
     // The old fixed 16rem box left the material rows squeezed against it.
     <form
       action={formAction}
-      className="w-full space-y-4 rounded-2xl border border-line/70 bg-surface p-4"
+      className="w-full space-y-4 rounded-lg border border-line/70 bg-surface p-4"
     >
       <input type="hidden" name="taskId" value={taskId} />
 

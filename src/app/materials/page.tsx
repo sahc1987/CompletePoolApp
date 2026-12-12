@@ -114,7 +114,7 @@ export default async function MaterialsPage({
       />
 
       {pendingRequests.length > 0 && (
-        <div className="mb-6 rounded-2xl border border-navy-500/25 bg-chrome-100/70 p-5">
+        <div className="mb-6 rounded-lg border border-navy-500/25 bg-chrome-100/70 p-5">
           <p className="mb-3 font-bold text-navy-900">
             Material requests
             <span className="ml-2 font-semibold text-navy-700">
@@ -153,7 +153,7 @@ export default async function MaterialsPage({
       )}
 
       {lowStock.length > 0 && (
-        <div className="mb-6 rounded-2xl border border-warn/30 bg-warn/5 p-5">
+        <div className="mb-6 rounded-lg border border-warn/30 bg-warn/5 p-5">
           <p className="font-bold text-warn">
             Reorder alerts <span className="font-semibold">({lowStock.length})</span>
           </p>
@@ -206,7 +206,7 @@ export default async function MaterialsPage({
 
       {/* Read-first: the catalog is scanned far more often than it's edited,
           so editing and stock changes live behind a dialog. */}
-      <div className="overflow-hidden rounded-2xl border border-line/80 bg-white shadow-card">
+      <div className="overflow-hidden rounded-lg border border-line/80 bg-white shadow-card">
         <div className="hidden border-b border-line/70 bg-surface/60 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-faint sm:grid sm:grid-cols-[2fr_1.2fr_1fr_1fr_auto] sm:gap-4">
           <span>Material</span>
           <span>On hand</span>
@@ -316,7 +316,7 @@ export default async function MaterialsPage({
         <div className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
           <div className="flex items-center gap-2 text-sm text-muted">
             <span className="hidden sm:inline">Rows per page</span>
-            <div className="flex gap-1 rounded-full border border-line bg-white p-1 shadow-sm">
+            <div className="flex gap-1 rounded-lg border border-line bg-white p-0.5">
               {PER_OPTIONS.map((n) => (
                 <Link
                   key={n}
@@ -324,8 +324,8 @@ export default async function MaterialsPage({
                     ...baseParams,
                     per: n === DEFAULT_PER ? undefined : n,
                   })}
-                  className={`rounded-full px-3 py-1 text-sm font-semibold transition ${
-                    per === n ? "bg-navy-700 text-white" : "text-ink hover:bg-chrome-100"
+                  className={`rounded-md px-3 py-1 text-sm font-semibold transition ${
+                    per === n ? "bg-navy-900 text-white" : "text-ink hover:bg-chrome-100"
                   }`}
                 >
                   {n}

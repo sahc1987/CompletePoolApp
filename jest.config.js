@@ -32,4 +32,28 @@ const config = {
   clearMocks: true,
 };
 
-module.exports = createJestConfig(config);
+// @react-pdf/renderer 4 and these deps of it ship ESM only, so SWC has to
+// compile them for Jest (the billing PDF suite really renders documents).
+// next/jest sets its own ignore list, hence overriding after it resolves.
+const ESM_DEPS = [
+  "@react-pdf",
+  "fontkit",
+  "unicode-properties",
+  "unicode-trie",
+  "dfa",
+  "linebreak",
+  "color-string",
+  "color-name",
+  "yoga-layout",
+];
+
+module.exports = async () => {
+  const resolved = await createJestConfig(config)();
+  return {
+    ...resolved,
+    transformIgnorePatterns: [
+      `/node_modules/(?!(${ESM_DEPS.join("|")})/)`,
+      "^.+\\.module\\.(css|sass|scss)$",
+    ],
+  };
+};

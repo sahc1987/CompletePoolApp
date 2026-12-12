@@ -81,7 +81,7 @@ export default function MaterialUsageFields({
       {/* The list scrolls on its own only from `sm` up. On a phone a nested
           scroller inside the sheet fights the sheet's own scrolling, so the
           list runs full height and the page handles it. */}
-      <ul className="divide-y divide-line/70 rounded-2xl border border-line/70 sm:max-h-64 sm:overflow-y-auto">
+      <ul className="divide-y divide-line/70 rounded-lg border border-line/70 sm:max-h-64 sm:overflow-y-auto">
         {materials.map((m) => {
           const value = quantities[m.id] ?? "";
           // A row already carrying a quantity stays put, so a filter can never
@@ -151,7 +151,7 @@ export function MaterialUsageSummary({
   return (
     <div>
       <p className={labelClass}>{label}</p>
-      <ul className="divide-y divide-line/70 rounded-2xl border border-line/70">
+      <ul className="divide-y divide-line/70 rounded-lg border border-line/70">
         {materials.map((m) => (
           <li
             key={m.name}

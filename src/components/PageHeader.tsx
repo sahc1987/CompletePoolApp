@@ -1,6 +1,6 @@
-// One page title treatment for the whole app: a two-tone heading, an optional
-// subtitle, and an optional action on the right. Pages were drifting between
-// text-xl/semibold and text-2xl/bold with and without subtitles.
+// One page title treatment for the whole app: a single-colour heading, an
+// optional subtitle, and an optional action on the right. Pages were drifting
+// between text-xl/semibold and text-2xl/bold with and without subtitles.
 export default function PageHeader({
   title,
   accent,
@@ -8,7 +8,7 @@ export default function PageHeader({
   action,
 }: {
   title: string;
-  /** Second half of the heading, rendered in brand blue. */
+  /** Second half of the heading. Rendered in the same colour as the first. */
   accent?: string;
   subtitle?: string;
   action?: React.ReactNode;
@@ -16,9 +16,9 @@ export default function PageHeader({
   return (
     <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-bold leading-tight text-ink">
+        <h1 className="text-2xl font-bold leading-tight tracking-tight text-navy-900">
           {title}
-          {accent && <> <span className="accent">{accent}</span></>}
+          {accent && <> {accent}</>}
         </h1>
         {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
       </div>

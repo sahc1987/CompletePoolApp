@@ -36,7 +36,7 @@ export default async function PayDonePage({
           alt="Complete Pool Service Inc."
           className="mx-auto mb-8 h-12 w-auto"
         />
-        <div className="rounded-3xl border border-line/80 bg-white px-6 py-10 text-center shadow-card">
+        <div className="rounded-xl border border-line/80 bg-white px-6 py-10 text-center shadow-card">
           {outcome === "paid" && invoice ? (
             <>
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-good/10 text-3xl text-good">

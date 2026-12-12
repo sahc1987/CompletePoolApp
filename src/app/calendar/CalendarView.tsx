@@ -203,9 +203,8 @@ export default function CalendarView({
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold leading-tight text-ink">
-            {role === "WORKER" ? "My schedule" : "Job "}
-            {role !== "WORKER" && <span className="accent">calendar</span>}
+          <h1 className="text-2xl font-bold leading-tight tracking-tight text-navy-900">
+            {role === "WORKER" ? "My schedule" : "Job calendar"}
           </h1>
           {isAdmin && (
             <p className="mt-0.5 text-sm text-muted">
@@ -219,27 +218,27 @@ export default function CalendarView({
           )}
         </div>
 
-        <div className="flex overflow-hidden rounded-full border border-line bg-white p-0.5 shadow-sm">
+        <div className="flex overflow-hidden rounded-lg border border-line bg-white p-0.5">
           <button
             onClick={() => switchView("day")}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
-              view === "day" ? "bg-navy-700 text-white" : "text-ink hover:bg-chrome-100"
+            className={`rounded-md px-4 py-1.5 text-sm font-semibold transition ${
+              view === "day" ? "bg-navy-900 text-white" : "text-ink hover:bg-chrome-100"
             }`}
           >
             Day
           </button>
           <button
             onClick={() => switchView("week")}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
-              view === "week" ? "bg-navy-700 text-white" : "text-ink hover:bg-chrome-100"
+            className={`rounded-md px-4 py-1.5 text-sm font-semibold transition ${
+              view === "week" ? "bg-navy-900 text-white" : "text-ink hover:bg-chrome-100"
             }`}
           >
             Week
           </button>
           <button
             onClick={() => switchView("map")}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
-              view === "map" ? "bg-navy-700 text-white" : "text-ink hover:bg-chrome-100"
+            className={`rounded-md px-4 py-1.5 text-sm font-semibold transition ${
+              view === "map" ? "bg-navy-900 text-white" : "text-ink hover:bg-chrome-100"
             }`}
           >
             Map
@@ -257,7 +256,7 @@ export default function CalendarView({
       )}
 
       <div
-        className={`calendar-shell rounded-2xl border border-line/80 bg-white p-3 shadow-card sm:p-4 ${
+        className={`calendar-shell rounded-lg border border-line/80 bg-white p-3 shadow-card sm:p-4 ${
           view === "map" ? "hidden" : ""
         }`}
       >

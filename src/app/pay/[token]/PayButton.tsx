@@ -13,7 +13,7 @@ function Submit({ label }: { label: string }) {
     <button
       type="submit"
       disabled={pending}
-      className="w-full rounded-2xl bg-gradient-to-b from-teal-700 to-teal-800 px-6 py-4 text-lg font-bold text-white shadow-sm transition hover:from-teal-800 hover:to-teal-900 disabled:opacity-60"
+      className="w-full rounded-lg bg-teal-700 px-6 py-4 text-lg font-semibold text-white transition hover:bg-teal-800 disabled:opacity-60"
     >
       {pending ? "Opening secure checkout…" : label}
     </button>
